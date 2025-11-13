@@ -11,7 +11,7 @@ get_config() {
 		echo "$FALLBACK"
 		return
 	fi
-	echo "$OUTPUT"
+	awk -v home_dir="$HOME" '{ gsub(/\$HOME/, home_dir); print }' <<< "$OUTPUT"
 }
 
 DEFAULT_THEME="$(get_config '."default-theme"' "slate")"
@@ -25,5 +25,3 @@ if [ "$SHUFFLE_LOGO" == "true" ] ; then
 else
   /usr/bin/fastfetch --color "$(/usr/libexec/ublue-bling-fastfetch)" --config "$FASTFETCH_CONFIG" "$@"
 fi
-
-
